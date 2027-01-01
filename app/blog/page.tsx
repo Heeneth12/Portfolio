@@ -1,19 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { formatDate, getAllPosts } from "@/lib/blog";
+import JsonLd from "@/components/JsonLd";
+import { formatDate, getAllPosts, postDate } from "@/lib/blog";
+import { BLOG_DESCRIPTION, PERSON_ID, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Blog | Heeneth Sai",
-  description: "Notes on software, AI, and what nature keeps teaching us.",
+  title: "Blog",
+  description: BLOG_DESCRIPTION,
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: `Blog | ${SITE_NAME}`,
+    description: BLOG_DESCRIPTION,
+    siteName: SITE_NAME,
+  },
 };
 
 export default function BlogIndex() {
   const posts = getAllPosts();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${SITE_NAME} · Blog`,
+    description: BLOG_DESCRIPTION,
+    url: absoluteUrl("/blog"),
+    author: { "@id": PERSON_ID },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: absoluteUrl(`/blog/${p.slug}`),
+      datePublished: postDate(p.date).toISOString(),
+    })),
+  };
 
   return (
     <div className="flex min-h-screen justify-center bg-zinc-50 font-sans text-zinc-900 dark:bg-black dark:text-zinc-50">
       <main className="w-full max-w-2xl px-8 py-12 sm:px-4 sm:py-18">
+        <JsonLd data={structuredData} />
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">

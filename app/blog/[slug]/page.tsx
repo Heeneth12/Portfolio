@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { formatDate, getAllPosts, getPost } from "@/lib/blog";
+import { formatDate, getAllPosts, getPost, postDate } from "@/lib/blog";
+import JsonLd from "@/components/JsonLd";
+import { FULL_NAME, PERSON_ID, SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site";
 import NeuralNetPlayground from "@/components/blog/NeuralNetPlayground";
 
 // Interactive pieces a post can drop in with: <div data-widget="name"></div>
@@ -20,21 +22,66 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
+  const url = `/blog/${post.slug}`;
   return {
-    title: `${post.title} | Heeneth Sai`,
+    title: post.title,
     description: post.description,
+    keywords: post.tags,
+    authors: [{ name: FULL_NAME, url: SITE_URL }],
+    alternates: { canonical: url },
     openGraph: {
       type: "article",
+      url,
       title: post.title,
       description: post.description,
-      publishedTime: post.date,
+      siteName: SITE_NAME,
+      publishedTime: postDate(post.date).toISOString(),
+      authors: [SITE_URL],
+      tags: post.tags,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      creator: X_HANDLE,
+    },
+    ...(post.draft && { robots: { index: false, follow: false } }),
   };
 }
 
 export default async function BlogPost({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
+
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        url,
+        mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
+        datePublished: postDate(post.date).toISOString(),
+        dateModified: postDate(post.date).toISOString(),
+        keywords: post.tags.join(", "),
+        wordCount: post.wordCount,
+        inLanguage: "en",
+        author: { "@type": "Person", "@id": PERSON_ID, name: FULL_NAME, url: SITE_URL },
+        publisher: { "@type": "Person", "@id": PERSON_ID, name: FULL_NAME, url: SITE_URL },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="flex min-h-screen justify-center bg-zinc-50 font-sans text-zinc-900 dark:bg-black dark:text-zinc-50">
@@ -46,6 +93,7 @@ export default async function BlogPost({ params }: Props) {
           All posts
         </Link>
 
+        <JsonLd data={structuredData} />
         <article className="mt-8">
           <header className="mb-10">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">

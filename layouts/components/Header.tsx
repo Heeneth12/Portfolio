@@ -36,7 +36,7 @@ export default function Header() {
       <div className="relative h-18 w-18 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-full border border-zinc-200 dark:border-zinc-800">
         <Image
           src={user}
-          alt="Heeneth"
+          alt="Heeneth Sai, Software Engineer"
           fill
           className="object-cover"
           priority

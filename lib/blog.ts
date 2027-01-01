@@ -13,6 +13,7 @@ export type PostMeta = {
   tags: string[];
   draft: boolean;
   readingMinutes: number;
+  wordCount: number;
 };
 
 export type Post = PostMeta & { html: string };
@@ -39,6 +40,7 @@ function readPost(file: string): Post {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     draft: Boolean(data.draft),
     readingMinutes: Math.max(1, Math.round(words / 220)),
+    wordCount: words,
     html: marked.parse(content, { async: false }),
   };
 }
@@ -62,6 +64,11 @@ export function getPost(slug: string): Post | null {
   const post = readPost(file);
   if (post.draft && !showDrafts) return null;
   return post;
+}
+
+// A post's date as a Date (the calendar day, in UTC).
+export function postDate(date: string) {
+  return new Date(`${date.slice(0, 10)}T00:00:00Z`);
 }
 
 export function formatDate(date: string) {
