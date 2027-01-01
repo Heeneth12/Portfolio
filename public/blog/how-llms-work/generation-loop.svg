@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#71717a"/></marker><marker id="arS" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0ea5e9"/></marker></defs>
+<rect width="1200" height="470" rx="24" fill="#fff"/>
+<text x="600" y="52" font-size="24" font-weight="700" fill="#18181b" text-anchor="middle">Generation is a loop: predict one token, append, repeat</text>
+<text x="50" y="138" font-size="16" fill="#71717a">Step 1</text>
+<rect x="130" y="110" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="160.5" y="139" font-size="19" fill="#18181b" text-anchor="middle">how</text>
+<rect x="201" y="110" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="231.5" y="139" font-size="19" fill="#18181b" text-anchor="middle">are</text>
+<line x1="282" y1="132" x2="560" y2="132" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="570" y="100" width="230" height="64" rx="14" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+<text x="685" y="139" font-size="19" font-weight="700" fill="#0ea5e9" text-anchor="middle">LLM forward pass</text>
+<line x1="800" y1="132" x2="870" y2="132" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="880" y="106" width="150" height="52" rx="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="955" y="139" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">you</text>
+<text x="1050" y="139" font-size="16" fill="#71717a">91% likely</text>
+<text x="50" y="253" font-size="16" fill="#71717a">Step 2</text>
+<rect x="130" y="225" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="160.5" y="254" font-size="19" fill="#18181b" text-anchor="middle">how</text>
+<rect x="201" y="225" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="231.5" y="254" font-size="19" fill="#18181b" text-anchor="middle">are</text>
+<rect x="272" y="225" width="61" height="44" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="302.5" y="254" font-size="19" fill="#18181b" text-anchor="middle">you</text>
+<line x1="353" y1="247" x2="560" y2="247" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="570" y="215" width="230" height="64" rx="14" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+<text x="685" y="254" font-size="19" font-weight="700" fill="#0ea5e9" text-anchor="middle">LLM forward pass</text>
+<line x1="800" y1="247" x2="870" y2="247" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="880" y="221" width="150" height="52" rx="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="955" y="254" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle">?</text>
+<text x="1050" y="254" font-size="16" fill="#71717a">58% likely</text>
+<text x="50" y="368" font-size="16" fill="#71717a">Step 3</text>
+<rect x="130" y="340" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="160.5" y="369" font-size="19" fill="#18181b" text-anchor="middle">how</text>
+<rect x="201" y="340" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="231.5" y="369" font-size="19" fill="#18181b" text-anchor="middle">are</text>
+<rect x="272" y="340" width="61" height="44" rx="9" fill="#fafafa" stroke="#d4d4d8" stroke-width="2"/>
+<text x="302.5" y="369" font-size="19" fill="#18181b" text-anchor="middle">you</text>
+<rect x="343" y="340" width="35" height="44" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="360.5" y="369" font-size="19" fill="#18181b" text-anchor="middle">?</text>
+<line x1="398" y1="362" x2="560" y2="362" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="570" y="330" width="230" height="64" rx="14" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2"/>
+<text x="685" y="369" font-size="19" font-weight="700" fill="#0ea5e9" text-anchor="middle">LLM forward pass</text>
+<line x1="800" y1="362" x2="870" y2="362" stroke="#71717a" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="880" y="336" width="150" height="52" rx="26" fill="#f4f4f5" stroke="#71717a" stroke-width="2"/>
+<text x="955" y="369" font-size="20" font-weight="700" fill="#71717a" text-anchor="middle">⏹ end</text>
+<text x="1050" y="369" font-size="16" fill="#71717a"></text>
+<text x="600" y="448" font-size="16" fill="#71717a" text-anchor="middle">The KV cache remembers earlier tokens, so each new step only has to process the newest one. That is why answers stream word by word.</text>
+</svg>

@@ -8,7 +8,7 @@ const BLOG_DIR = path.join(process.cwd(), "content/blog");
 export type PostMeta = {
   slug: string;
   title: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD, optionally with a time: YYYY-MM-DDTHH:mm
   description: string;
   tags: string[];
   draft: boolean;
@@ -50,7 +50,7 @@ export function getAllPosts(): PostMeta[] {
     .filter((f) => f.endsWith(".md"))
     .map(readPost)
     .filter((p) => showDrafts || !p.draft)
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     .map(({ html: _html, ...meta }) => meta);
 }
 
@@ -65,7 +65,7 @@ export function getPost(slug: string): Post | null {
 }
 
 export function formatDate(date: string) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+  return new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
