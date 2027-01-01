@@ -108,6 +108,16 @@ Picture standing on a foggy hillside, trying to reach the valley. You can't see 
 
 After going through all 60,000 training images a few times, those random weights have been shaped into something that reads handwriting. A network this small typically gets **around 95%** of digits it has *never seen before* right.
 
+## Try it: watch a network learn
+
+Reading about it is one thing. Watching it is better. Below is a real (tiny) neural network running right in your browser. It has **9 inputs** (a 3×3 grid of pixels), **4 hidden neurons** and **2 outputs**. Its only job is to tell a **vertical** bar from a **horizontal** one. Same ideas as the digit reader, just small enough to see every connection. (The 9 pixels are stacked into the left column row by row, exactly like the 784 pixels were.)
+
+It starts with random weights, so it gets some of them wrong. Run a forward pass, watch the signal flow through, then hit **Backpropagate** and watch the blame flow *backwards* and the weights shift. Do that a few times, or press **Train ×20**, and watch the ✗s turn into ✓s.
+
+<div data-widget="nn-playground"></div>
+
+Everything you see is computed live: the dots are real signals (weight × value), the amber dots are real gradients, and the percentages come from a real softmax. The MNIST network does exactly this, just with 784 inputs instead of 9 and 13,002 weights and biases instead of 50.
+
 ## The whole thing in code
 
 Here's the entire network in PyTorch. It's shorter than you might expect:

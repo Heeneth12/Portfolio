@@ -3,6 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { formatDate, getAllPosts, getPost } from "@/lib/blog";
+import NeuralNetPlayground from "@/components/blog/NeuralNetPlayground";
+
+// Interactive pieces a post can drop in with: <div data-widget="name"></div>
+const WIDGETS: Record<string, () => React.ReactNode> = {
+  "nn-playground": () => <NeuralNetPlayground />,
+};
+const WIDGET_RE = /<div data-widget="([a-z0-9-]+)"><\/div>/;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -67,10 +74,17 @@ export default async function BlogPost({ params }: Props) {
             )}
           </header>
 
-          <div
-            className="prose prose-zinc dark:prose-invert max-w-none prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-lg prose-pre:bg-zinc-900 prose-pre:text-zinc-100"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
+          {post.html.split(new RegExp(WIDGET_RE.source, "g")).map((part, i) =>
+            i % 2 === 1 ? (
+              <div key={i}>{WIDGETS[part]?.() ?? null}</div>
+            ) : (
+              <div
+                key={i}
+                className="prose prose-zinc dark:prose-invert max-w-none prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-lg prose-pre:bg-zinc-900 prose-pre:text-zinc-100"
+                dangerouslySetInnerHTML={{ __html: part }}
+              />
+            ),
+          )}
         </article>
 
         <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm text-zinc-500">
