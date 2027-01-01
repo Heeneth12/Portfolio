@@ -2,28 +2,32 @@
 
 import Image from "next/image";
 import { Globe, Github } from "lucide-react";
-import EZH from "@/assets/images/ezh.png";
 import EZH_INV from "@/assets/images/ezh_inventory.png";
+import SIGNATURAI from "@/assets/images/signaturai.svg";
 
 const PROJECTS = [
   {
-    title: "EZ Hub",
-    description: `
-      EZ Hub is a centralized SaaS platform designed to interconnect multiple products seamlessly.
-      It provides a unified ecosystem for managing subscriptions, authentication, billing, and shared services across all EZ products
-    `,
-    image: EZH,
-    date: "Jan 2024 – Feb 2024",
+    title: "SignaturAI",
+    description:
+      "AI system that finds and verifies handwritten signatures on bank documents. A cost-aware cascade (OpenCV, Florence-2, fine-tuned YOLO11) detects signatures and only calls an LLM when the models disagree. A Siamese CNN trained from scratch with triplet loss, plus stroke-level forensics, returns a Match / No Match / Forgery / Needs Review verdict with a visual stroke diff.",
+    image: SIGNATURAI,
+    date: "Aug 2026",
     tags: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Tailwind CSS",
-      "Stripe",
-      "Shadcn UI",
+      "PyTorch",
+      "Siamese CNN",
+      "YOLO11",
+      "Florence-2",
+      "Claude",
+      "FastAPI",
+      "OpenCV",
     ],
-    links: [{ label: "Website", href: "https://ez-hub.in", icon: Globe }],
+    links: [
+      {
+        label: "Source",
+        href: "https://github.com/Heeneth12/SignaturAI",
+        icon: Github,
+      },
+    ],
   },
   {
     title: "EZ Inventory",
@@ -68,8 +72,8 @@ export default function ProjectsSection() {
           Check out my latest work
         </h2>
         <p className="mt-4 text-sm sm:text-lg text-zinc-600 dark:text-zinc-400">
-          I&apos;ve worked on a variety of projects, from simple websites to
-          complex web applications. Here are a few of my favorites.
+          From AI systems that learn to spot forgeries to full-stack
+          products. Here are a few I&apos;m proud of.
         </p>
       </div>
 
