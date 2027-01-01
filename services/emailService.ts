@@ -40,3 +40,25 @@ export async function sendEmail({ from, subject, message }: EmailData) {
     html: `<p><b>From:</b> ${escapeHtml(from)}</p><p><b>Message:</b></p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
   });
 }
+
+// Fallback for newsletter signups until a newsletter service is connected:
+// each new subscriber lands in your inbox.
+export async function notifyNewSubscriber(email: string, source: string) {
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    throw new Error("Email credentials not set in env");
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+  });
+
+  await transporter.sendMail({
+    from: `"Portfolio Newsletter" <${process.env.EMAIL_USER}>`,
+    to: process.env.EMAIL_USER,
+    replyTo: email,
+    subject: `New subscriber: ${email}`,
+    text: `${email} subscribed to new posts.\nSigned up from: ${source}`,
+    html: `<p><b>${escapeHtml(email)}</b> subscribed to new posts.</p><p>Signed up from: ${escapeHtml(source)}</p>`,
+  });
+}

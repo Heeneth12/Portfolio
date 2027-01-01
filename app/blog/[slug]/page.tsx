@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { formatDate, getAllPosts, getPost, postDate } from "@/lib/blog";
 import JsonLd from "@/components/JsonLd";
+import SubscribeForm from "@/components/SubscribeForm";
 import { FULL_NAME, PERSON_ID, SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site";
 import NeuralNetPlayground from "@/components/blog/NeuralNetPlayground";
 
@@ -135,7 +136,13 @@ export default async function BlogPost({ params }: Props) {
           )}
         </article>
 
-        <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm text-zinc-500">
+        <SubscribeForm
+          className="mt-16"
+          title="Enjoyed this?"
+          description="Get the next post in your inbox: hands-on explainers on AI, neural networks and software engineering. No spam, unsubscribe anytime."
+        />
+
+        <footer className="mt-10 border-t border-zinc-200 dark:border-zinc-800 pt-6 text-sm text-zinc-500">
           <Link href="/blog" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
             ← More posts
           </Link>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import SubscribeForm from "@/components/SubscribeForm";
 import { formatDate, getAllPosts, postDate } from "@/lib/blog";
 import { BLOG_DESCRIPTION, PERSON_ID, SITE_NAME, absoluteUrl } from "@/lib/site";
 
@@ -52,6 +53,10 @@ export default function BlogIndex() {
         <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
           Notes on software, AI, and what nature keeps teaching us.
         </p>
+        <p className="mt-2 text-xs text-zinc-500">
+          Follow along by email below, or via{" "}
+          <a href="/blog/rss.xml" className="underline underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100">RSS</a>.
+        </p>
 
         {posts.length === 0 ? (
           <p className="mt-16 text-sm text-zinc-500">
@@ -87,6 +92,7 @@ export default function BlogIndex() {
             ))}
           </ul>
         )}
+        <SubscribeForm className="mt-12" />
       </main>
     </div>
   );

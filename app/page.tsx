@@ -4,6 +4,7 @@ import EducationSection from "@/layouts/components/EducationSection";
 import Header from "@/layouts/components/Header";
 import { PortfolioDock } from "@/layouts/components/PortfolioDock";
 import ProjectsSection from "@/layouts/components/ProjectsSection";
+import LatestWritingSection from "@/layouts/components/LatestWritingSection";
 import SkillsSection from "@/layouts/components/SkillsSection";
 import WorkExperienceSection from "@/layouts/components/WorkExperienceSection";
 import type { Metadata } from "next";
@@ -65,6 +66,7 @@ export default function Home() {
         <EducationSection />
         <SkillsSection />
         <ProjectsSection/>
+        <LatestWritingSection />
         <ContactSection />
         <PortfolioDock />
       </main>
