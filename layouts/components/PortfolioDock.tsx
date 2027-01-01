@@ -50,7 +50,7 @@ const Icons = {
 const DATA = {
   navbar: [
     { href: "#", icon: HomeIcon, label: "Home" },
-    { href: "https://medium.com/@dev_heeneth", icon: PencilIcon, label: "Blog" },
+    { href: "/blog", icon: PencilIcon, label: "Blog" },
   ],
   contact: {
     social: {
@@ -66,7 +66,7 @@ const DATA = {
       },
       X: {
         name: "X",
-        url: "#",
+        url: "https://x.com/HeenethSai",
         icon: Icons.x,
       },
       email: {
