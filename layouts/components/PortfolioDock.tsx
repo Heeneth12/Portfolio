@@ -78,6 +78,8 @@ const DATA = {
   },
 };
 
+const isExternal = (url: string) => /^(https?:|mailto:)/.test(url);
+
 export function PortfolioDock() {
   const [mounted, setMounted] = useState(false);
 
@@ -101,6 +103,7 @@ export function PortfolioDock() {
                   <Link
                     href={item.href}
                     aria-label={item.label}
+                    {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "size-12 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -125,6 +128,7 @@ export function PortfolioDock() {
                   <Link
                     href={social.url}
                     aria-label={social.name}
+                    {...(isExternal(social.url) && { target: "_blank", rel: "noopener noreferrer" })}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "size-12 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"

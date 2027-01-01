@@ -12,24 +12,24 @@ export default function AboutSection() {
           text-left sm:text-justify
         ">
         <p>
-          I'm a software developer with over 2 years of experience and a
+          I'm a software developer with 3+ years of experience and a
           <span className="underline decoration-zinc-400 underline-offset-4 mx-1 cursor-pointer hover:text-black dark:hover:text-white transition-colors">
             degree in Computer Science
           </span>
-          . Currently building
-          <span className="underline decoration-zinc-400 underline-offset-4 mx-1 font-bold cursor-pointer hover:text-black dark:hover:text-white transition-colors">
-            EZ-Hub
+          . These days I'm diving deep into the world of
+          <span className="underline decoration-zinc-400 underline-offset-4 mx-1 cursor-pointer hover:text-black dark:hover:text-white transition-colors font-bold">
+            Artificial Intelligence
           </span>
-          , a idea with multiple interconnected SaaS products. As a solo
-          developer, I'm working on
+          , exploring
           <span className="underline decoration-zinc-400 underline-offset-4 mx-1 cursor-pointer hover:text-black dark:hover:text-white transition-colors">
-            EZ-Inventory
+            Neural Networks
           </span>
-          and other tools. I'm also
+          ,
           <span className="underline decoration-zinc-400 underline-offset-4 mx-1 cursor-pointer hover:text-black dark:hover:text-white transition-colors">
-            open to freelancing
+            Large Language Models
           </span>
-          and love building products.
+          , Machine Learning, and everything in between. I love building
+          products and turning new ideas into real, working software.
         </p>
       </div>
     </section>

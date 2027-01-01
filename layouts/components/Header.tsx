@@ -1,5 +1,5 @@
 import Image from "next/image";
-import user from "@/assets/images/user.jpeg";
+import user from "@/assets/images/profile_pic.jpeg";
 import SplitText from "@/components/SplitText";
 
 export default function Header() {
@@ -26,8 +26,9 @@ export default function Header() {
             leading-snug sm:leading-relaxed
             text-zinc-800 dark:text-zinc-400
           ">
-          Software Engineer turned Entrepreneur. I love building things and
-          helping people. Very active on Twitter.
+          Software Engineer.
+          <br />
+          Being human, learning from nature.
         </p>
       </div>
 

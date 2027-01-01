@@ -1,24 +1,51 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { ChevronDown } from "lucide-react";
 import AG from "@/assets/images/AG.jpg";
 import BG from "@/assets/images/bridgelabz.jpg";
+import CITI from "@/assets/images/citi.svg";
 
-const WORK_EXPERIENCE = [
+type Experience = {
+  company: string;
+  role: string;
+  date: string;
+  logo?: StaticImageData;
+  initials?: string;
+  logoFit?: string;
+  color: string;
+  description: string;
+};
+
+const WORK_EXPERIENCE: Experience[] = [
+  {
+    company: "Citi",
+    role: "Software Engineer – AI-Driven Modernization",
+    date: "Jul 2026 – Present",
+    logo: CITI,
+    color: "bg-white p-1.5 ring-1 ring-zinc-200 dark:ring-zinc-700",
+    logoFit: "object-contain",
+    description: `
+      Designed and built an Agentic AI Migration Framework (Devin, Claude, MCP) that reverse-engineers legacy code, generates Java 17 / Spring Boot services, and validates functional parity – delivering migrations 4x faster with far less hand-written developer code.
+      Re-architected a legacy .NET monolith by replacing the old layered (N-tier) architecture with Domain-Driven Design (DDD) and CQRS, splitting write and read models into independently deployable Spring Boot microservices with an Angular 18 frontend.
+      Retired legacy scheduled batch jobs and replaced them with an event-driven, real-time message queue (MQ) pipeline, giving users live transaction status tracking instead of delayed batch updates.
+      Own the rollout and scaling of AI developer tooling across the team – building reusable agents, prompt playbooks, and engineering guardrails (review gates, security and test-coverage checks) for safe AI use in a regulated banking environment.
+      Built shared cross-cutting components (security, logging, exception handling, auditing) and re-engineered the KYC onboarding workflow, cutting manual onboarding effort by 40%; shipped via Docker, CI/CD, and JUnit/Mockito parity tests.
+    `,
+  },
   {
     company: "Dr. Agarwal's Health Care Limited",
     role: "Software Developer",
-    date: "Jan 2024 – Present",
+    date: "Apr 2024 – Jun 2026",
     logo: AG,
     color: "bg-indigo-600",
     description: `
-      Engineered a Progressive Web Application (PWA) for managing patient reports, improving mobile accessibility and reducing retrieval time by 40% for 500+ healthcare professionals.
-      Migrated legacy systems to Java Spring boot and Angular , streamlining the codebase and reducing maintenance costs by 60%.
-      Implemented role-based access control (RBAC) using Spring Security.
-      Developed and optimized RESTful microservices using Spring Boot, leveraging JPA (Hibernate ORM) and Java Streams API to improve data processing efficiency across 12 services.
-      Implemented Angular lazy-loaded modules, Auth Guards, and ngx-permissions to enforce role-based authorization and optimize application performance.
+      Built and deployed a Progressive Web Application (PWA) for patient report management, reducing report retrieval times by 30% across 500+ healthcare professionals — eliminating legacy paper-based lookups entirely.
+      Led migration of a monolithic legacy system to Java 17 (Spring Boot) with SOLID principles and Design Patterns, paired with an Angular 18 + Redux frontend; cut onboarding time for new developers by standardizing modules.
+      Designed and owned REST APIs across a 12-service Microservices architecture using Spring Boot, Hibernate, and JPA; wrote JUnit unit and integration tests covering critical data-flow paths.
+      Implemented an event-driven architecture using RabbitMQ for inter-service messaging and Apache Kafka for real-time data streaming and visualization.
+      Implemented OTP-based authentication with Redis session caching and Spring Security RBAC, reducing unauthorized access incidents to zero post-deployment.
     `,
   },
   {
@@ -59,13 +86,19 @@ export default function WorkExperienceSection() {
               <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
                 <div
                   className={`flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full overflow-hidden ${exp.color}`}>
-                  <Image
-                    src={exp.logo}
-                    alt={`${exp.company} logo`}
-                    width={48}
-                    height={48}
-                    className="object-cover h-full w-full"
-                  />
+                  {exp.logo ? (
+                    <Image
+                      src={exp.logo}
+                      alt={`${exp.company} logo`}
+                      width={48}
+                      height={48}
+                      className={`${exp.logoFit ?? "object-cover"} h-full w-full`}
+                    />
+                  ) : (
+                    <span className="text-white font-bold text-xs sm:text-sm lowercase tracking-tight">
+                      {exp.initials}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-col min-w-0 pt-0.5">
